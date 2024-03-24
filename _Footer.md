@@ -1,6 +1,1 @@
-# Sample footer
-
-
-## what's in here
-
-
+**Hammerden**. Because, Why Not? :wolf:
