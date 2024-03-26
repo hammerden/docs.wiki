@@ -13,10 +13,23 @@ handicap bet in a live NBA game
 
 
 ```mermaid
-graph LR;
-    A[NBA live game] --HTML--> B[Transformer];
-    B --JSON--> C[DB];
+graph RL;
+    A[Finish Game]--HTML-->C
+    B[Live Game]--HTML-->C
+    C[Transformer]--JSON-->D
+    D[MongoDB]-->E
+    D-->F
+    D-->G
+    C--OBJ-->E[Analyzer G1]
+    C--OBJ-->F[Analyzer G2]
+    C--OBJ-->G[Analyzer G3]
+
+    linkStyle default stroke:green
+    linkStyle 0 stroke:blue
+    linkStyle 2 stroke:blue
+
 ```
+
 
 ## Road Map
 
