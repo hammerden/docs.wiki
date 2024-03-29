@@ -1,3 +1,11 @@
+```mermaid
+    graph LR;
+    A[NBA live game] --HTML--> B[Transformer];
+    B --JSON--> C[DB];
+```
+
+
+
 # Barometer
 
 - Player's FG
