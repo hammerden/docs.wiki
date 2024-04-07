@@ -14,10 +14,9 @@ handicap bet in a live NBA game
 
 ```mermaid
 graph RL;
-    A[Finish Game]--HTML-->C
-    B[Live Game]--HTML-->C
+    B((Live Game))--HTML-->C
     C[Transformer]--JSON-->D
-    D[MongoDB]-->E
+    D[(DB)]-->E
     D-->F
     D-->G
     C--OBJ-->E[Analyzer G1]
@@ -26,15 +25,39 @@ graph RL;
 
     linkStyle default stroke:green
     linkStyle 0 stroke:blue
-    linkStyle 2 stroke:blue
-
+    linkStyle 1 stroke:blue
 ```
 
 
 ## Road Map
 
-### Phase 1
+### Phase 1: Adhoc
+This is an adhoc operations since we don't have the past games data yet in the database. 
+When live games to DB is working, we don't need to do this anymore
 
-1. Automatically spawn during NBA live games
-2. Collect necessary HTML data
-3. Save to DB
+```mermaid
+graph RL;
+    A((Finish Game))--HTML-->C
+    C[Transformer]--JSON-->D
+    D[(DB)]
+    
+    linkStyle 0 stroke:blue
+    linkStyle 1 stroke:green
+```
+
+### Phase 2: Live Games
+- Spawn automatically when there is a live game
+- Compare past data to current data
+- Recommend handicap bet
+
+```mermaid
+graph RL;
+    A((Live Game))--HTML-->C
+    C[Transformer]--JSON-->D
+    D[(DB)]-->E
+    C-->E[Analyzer]
+    
+    
+    linkStyle 0 stroke:blue
+    linkStyle 1 stroke:green
+```
