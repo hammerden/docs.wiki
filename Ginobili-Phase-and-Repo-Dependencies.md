@@ -47,3 +47,4 @@ flowchart LR
 
 - **nba-game-predictor** - input the cleansed/reduced data to the model and generate a prediction
 - **nba-game-scraper** - scrapes and clean. Scrapes NBA game URL clean the raw html data and trim to data that is needed. Will be used as go module dependency before saving to DB and during live game scraping
+- **nba-game-saver** - saves data processed by nba-game-scraper to DB
